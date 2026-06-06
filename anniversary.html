@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Us — 18 Months 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Nunito:ital,wght@0,400;0,600;0,800;1,400;1,700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --pink:#ff6b8a;
+  --pink-light:#ffb3c1;
+  --pink-pale:#fff0f3;
+  --peach:#ff9f7f;
+  --peach-light:#ffd5c2;
+  --yellow:#ffd166;
+  --yellow-light:#fff3cc;
+  --mint:#06d6a0;
+  --mint-light:#b7f0e0;
+  --sky:#74c0fc;
+  --sky-light:#dbeeff;
+  --lilac:#c77dff;
+  --lilac-light:#ecdeff;
+  --cream:#fffbf5;
+  --warm-white:#fef9f0;
+  --charcoal:#2d2d2d;
+  --gray:#6b6b6b;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Nunito',system-ui,sans-serif;
+  --hand:'Caveat',cursive;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--warm-white);
+  color:var(--charcoal);
+  font-family:var(--sans);
+  overflow-x:hidden;
+}
+
+/* custom cursor */
+body{cursor:none}
+#cursor{
+  position:fixed;width:20px;height:20px;border-radius:50%;
+  background:var(--pink);pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);transition:transform 0.1s,background 0.2s,width 0.2s,height 0.2s;
+  mix-blend-mode:multiply;
+}
+#cursor.big{width:40px;height:40px;background:var(--yellow)}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 0.8s cubic-bezier(.22,1,.36,1),transform 0.8s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 0.8s cubic-bezier(.22,1,.36,1),transform 0.8s cubic-bezier(.22,1,.36,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity 0.8s cubic-bezier(.22,1,.36,1),transform 0.8s cubic-bezier(.22,1,.36,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}.delay-5{transition-delay:.5s}.delay-6{transition-delay:.6s}
+
+/* ─── PROGRESS BAR ─── */
+#prog{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--mint));z-index:1000;width:0;border-radius:0 4px 4px 0;transition:width .08s linear}
+
+/* ─── FLOATING SHAPES (decorative) ─── */
+.floaty{position:absolute;pointer-events:none;animation:floatUD var(--ft,5s) ease-in-out infinite alternate;animation-delay:var(--fd,0s)}
+@keyframes floatUD{from{transform:translateY(0) rotate(var(--fr,0deg))} to{transform:translateY(-20px) rotate(calc(var(--fr,0deg) + 8deg))}}
+
+/* ═══════════════════════════
+   HERO
+═══════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:5rem 2rem;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#fff8f0 0%,#fff0f5 50%,#f0f8ff 100%);
+}
+
+.hero-blob{
+  position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;opacity:0.55;
+}
+.blob1{width:600px;height:600px;background:radial-gradient(circle,#ffb3c1,transparent 70%);top:-200px;right:-150px}
+.blob2{width:500px;height:500px;background:radial-gradient(circle,#ffd166,transparent 70%);bottom:-150px;left:-100px}
+.blob3{width:400px;height:400px;background:radial-gradient(circle,#b7f0e0,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+
+.hero-eyebrow{
+  font-family:var(--hand);font-size:1.3rem;color:var(--pink);
+  transform:rotate(-2deg);display:inline-block;margin-bottom:1rem;
+}
+.hero-title{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(4rem,14vw,10rem);
+  line-height:.9;letter-spacing:-.03em;
+  background:linear-gradient(135deg,var(--pink) 0%,var(--peach) 40%,var(--yellow) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  position:relative;z-index:1;
+}
+.hero-title em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--lilac),var(--sky));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-family:var(--hand);font-size:clamp(1.1rem,3vw,1.6rem);
+  color:var(--gray);margin-top:1.5rem;
+  transform:rotate(1deg);display:inline-block;
+}
+.hero-date{
+  margin-top:2rem;font-family:var(--sans);font-size:.8rem;font-weight:600;
+  letter-spacing:.25em;text-transform:uppercase;color:var(--pink-light);
+}
+
+.scroll-arrow{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  color:var(--pink-light);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  font-family:var(--sans);animation:bounce 2s ease-in-out infinite;
+}
+.scroll-arrow::after{content:'↓';font-size:1.5rem;color:var(--pink)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ═══════════════════════════
+   SECTION COMMON
+═══════════════════════════ */
+.section{min-height:100vh;padding:6rem 2rem;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+.chapter-label{
+  font-family:var(--hand);font-size:1rem;color:var(--pink);
+  letter-spacing:.1em;margin-bottom:1.2rem;opacity:.8;
+}
+
+.section-title{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(2rem,6vw,4.5rem);
+  line-height:1;letter-spacing:-.02em;text-align:center;
+  margin-bottom:3rem;
+}
+.section-title em{font-style:italic;color:var(--pink)}
+
+/* ═══════════════════════════
+   STATS
+═══════════════════════════ */
+#stats{background:linear-gradient(150deg,#fff8e7 0%,#fff0f3 100%)}
+
+.stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1.25rem;max-width:900px;width:100%;
+}
+
+.stat-card{
+  background:#fff;border-radius:20px;padding:2rem 1.5rem;
+  box-shadow:0 8px 30px rgba(255,107,138,.1),0 2px 8px rgba(0,0,0,.04);
+  position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  text-align:center;
+}
+.stat-card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 20px 50px rgba(255,107,138,.2)}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:var(--card-accent,linear-gradient(90deg,var(--pink),var(--peach)));
+}
+.stat-card:nth-child(2n)::before{background:linear-gradient(90deg,var(--yellow),var(--peach))}
+.stat-card:nth-child(3n)::before{background:linear-gradient(90deg,var(--mint),var(--sky))}
+.stat-card:nth-child(4n)::before{background:linear-gradient(90deg,var(--lilac),var(--pink))}
+
+.stat-emoji{font-size:2rem;display:block;margin-bottom:.5rem}
+.stat-number{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(2rem,5vw,3.2rem);color:var(--charcoal);
+  display:block;line-height:1;
+}
+.stat-label{font-size:.82rem;color:var(--gray);margin-top:.4rem;font-weight:600}
+
+/* ═══════════════════════════
+   ❤️ LOVE NOTE BREAK — the new "i love you ~" sections
+═══════════════════════════ */
+.love-break{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:5rem 2rem;position:relative;overflow:hidden;text-align:center;
+}
+
+/* background collage of emoji/icons — pure CSS, no images needed */
+.love-break-bg{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.lb-icon{
+  position:absolute;font-size:var(--s,2rem);opacity:var(--op,.15);
+  animation:spinFloat var(--d,8s) ease-in-out infinite alternate;
+  animation-delay:var(--dl,0s);
+}
+@keyframes spinFloat{
+  from{transform:translateY(0) rotate(var(--r0,0deg)) scale(1)}
+  to{transform:translateY(-30px) rotate(var(--r1,15deg)) scale(1.1)}
+}
+
+.love-message{
+  font-family:var(--hand);
+  font-size:clamp(3rem,10vw,7rem);
+  font-weight:700;
+  line-height:1.1;
+  position:relative;z-index:1;
+  transition:transform .4s;
+}
+.love-message:hover{transform:scale(1.04) rotate(-1deg)}
+
+.love-note{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(1rem,3vw,1.6rem);
+  max-width:560px;line-height:1.7;
+  position:relative;z-index:1;margin-top:1.5rem;color:var(--gray);
+}
+.love-note em{color:var(--pink);font-style:normal;font-weight:700}
+
+/* Colour themes per break */
+.lb-pink{background:linear-gradient(135deg,#fff0f3 0%,#ffe8f0 50%,#fff5e0 100%)}
+.lb-yellow{background:linear-gradient(135deg,#fffbea 0%,#fff3cc 50%,#ffe8d5 100%)}
+.lb-mint{background:linear-gradient(135deg,#edfff8 0%,#d8f5eb 50%,#e8f8ff 100%)}
+.lb-lilac{background:linear-gradient(135deg,#f5eeff 0%,#ecdeff 50%,#fff0f3 100%)}
+.lb-sky{background:linear-gradient(135deg,#f0f9ff 0%,#dbeeff 50%,#edfff8 100%)}
+
+/* ═══════════════════════════
+   PHOTO GALLERY
+═══════════════════════════ */
+#memories{background:var(--warm-white);padding:6rem 2rem}
+
+.photo-scatter{
+  max-width:1000px;width:100%;
+  display:grid;grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:minmax(160px,auto);
+  gap:1rem;
+  position:relative;
+}
+
+.photo-frame{
+  border-radius:12px;overflow:visible;position:relative;
+  display:flex;align-items:stretch;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s,z-index 0s .4s;
+  z-index:1;
+}
+.photo-frame:hover{transform:var(--hover-t,rotate(0deg) scale(1.06) translateY(-8px)) !important;box-shadow:0 30px 60px rgba(0,0,0,.18);z-index:10;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s,z-index 0s 0s}
+
+/* Polaroid style */
+.photo-inner{
+  background:#fff;border-radius:10px;
+  box-shadow:0 8px 25px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.06);
+  padding:.6rem .6rem .4rem;
+  display:flex;flex-direction:column;width:100%;
+  transform:var(--rot,rotate(0deg));transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+.photo-frame:hover .photo-inner{transform:rotate(0deg)}
+
+.photo-img-wrap{
+  border-radius:6px;overflow:hidden;flex:1;min-height:140px;
+  position:relative;background:var(--slot-color,#ffe8f0);
+  display:flex;align-items:center;justify-content:center;
+}
+.photo-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  display:none;position:absolute;inset:0;
+}
+.photo-frame.has-img .photo-img-wrap img{display:block}
+.photo-frame.has-img .slot-placeholder{display:none}
+
+.slot-placeholder{
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:rgba(0,0,0,.3);font-size:.7rem;text-align:center;padding:.5rem;cursor:pointer;
+  width:100%;
+}
+.slot-placeholder .plus{font-size:2rem;opacity:.4;line-height:1}
+
+.photo-caption{
+  font-family:var(--hand);font-size:.95rem;color:var(--gray);
+  text-align:center;padding:.4rem .2rem .2rem;
+  border:none;outline:none;background:transparent;width:100%;
+  font-weight:600;
+}
+
+input[type=file].hidden-input{display:none}
+
+/* frame rotations + grid placement */
+.pf1{grid-column:span 4;--rot:rotate(-3deg);--hover-t:rotate(1deg) scale(1.07) translateY(-10px)}
+.pf2{grid-column:span 5;--rot:rotate(2deg);--slot-color:#fff3cc;--hover-t:rotate(-1deg) scale(1.07) translateY(-10px)}
+.pf3{grid-column:span 3;--rot:rotate(-1.5deg);--slot-color:#dbeeff;grid-row:span 2;--hover-t:rotate(2deg) scale(1.07) translateY(-10px)}
+.pf4{grid-column:span 5;--rot:rotate(3deg);--slot-color:#ecdeff;--hover-t:rotate(-2deg) scale(1.07) translateY(-10px)}
+.pf5{grid-column:span 4;--rot:rotate(-2deg);--slot-color:#d8f5eb;--hover-t:rotate(1.5deg) scale(1.07) translateY(-10px)}
+.pf6{grid-column:span 4;--rot:rotate(1.5deg);--slot-color:#ffe8d5;--hover-t:rotate(-1deg) scale(1.07) translateY(-10px)}
+.pf7{grid-column:span 5;--rot:rotate(-2.5deg);--slot-color:#fff3cc;--hover-t:rotate(2deg) scale(1.07) translateY(-10px)}
+.pf8{grid-column:span 3;--rot:rotate(2deg);--slot-color:#ffe8f0;--hover-t:rotate(-1.5deg) scale(1.07) translateY(-10px)}
+
+@media(max-width:600px){
+  .pf1,.pf2,.pf3,.pf4,.pf5,.pf6,.pf7,.pf8{grid-column:span 12;grid-row:span 1}
+}
+
+/* ═══════════════════════════
+   SONGS
+═══════════════════════════ */
+#songs{background:linear-gradient(160deg,#fff5e0 0%,#fff0f3 100%)}
+
+.tracklist{max-width:640px;width:100%}
+
+.track{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.25rem;border-radius:16px;
+  transition:background .2s,transform .3s cubic-bezier(.34,1.56,.64,1);cursor:pointer;
+  position:relative;
+}
+.track:hover{background:rgba(255,107,138,.08);transform:translateX(6px) scale(1.01)}
+
+.track-num{font-family:var(--hand);font-size:1.1rem;color:var(--pink-light);width:1.8rem;text-align:right;flex-shrink:0}
+.track-art{
+  width:48px;height:48px;border-radius:10px;background:var(--ta-bg,var(--pink-pale));
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.track:hover .track-art{transform:rotate(-8deg) scale(1.12)}
+.track:nth-child(2n) .track-art{background:var(--yellow-light)}
+.track:nth-child(3n) .track-art{background:var(--mint-light)}
+.track:nth-child(4n) .track-art{background:var(--lilac-light)}
+.track-info{flex:1;min-width:0}
+.track-name{font-size:1rem;font-weight:800;color:var(--charcoal);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-why{font-size:.8rem;color:var(--gray);margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic}
+.track-heart{font-size:.9rem;opacity:0;transition:opacity .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.track:hover .track-heart{opacity:1;transform:scale(1.4)}
+.track-divider{height:1px;background:rgba(0,0,0,.05);margin:0 1.25rem}
+
+/* ═══════════════════════════
+   TIMELINE
+═══════════════════════════ */
+#dates{background:var(--warm-white)}
+
+.timeline{max-width:680px;width:100%;position:relative;padding-left:2.5rem}
+.timeline::before{
+  content:'';position:absolute;left:.7rem;top:.5rem;bottom:.5rem;
+  width:3px;border-radius:3px;
+  background:linear-gradient(to bottom,var(--pink),var(--yellow),var(--mint),var(--sky));
+}
+
+.tl-item{position:relative;margin-bottom:3rem}
+.tl-item:last-child{margin-bottom:0}
+
+.tl-dot{
+  position:absolute;left:-2.5rem;top:.4rem;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--pink);border:3px solid var(--warm-white);
+  box-shadow:0 0 0 3px var(--pink-light);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.tl-item:hover .tl-dot{transform:scale(1.4)}
+.tl-item:nth-child(2n) .tl-dot{background:var(--yellow);box-shadow:0 0 0 3px var(--yellow-light)}
+.tl-item:nth-child(3n) .tl-dot{background:var(--mint);box-shadow:0 0 0 3px var(--mint-light)}
+
+.tl-date{font-family:var(--hand);font-size:1rem;color:var(--peach);font-weight:600;margin-bottom:.3rem}
+.tl-title{font-family:var(--serif);font-size:1.4rem;font-weight:900;margin-bottom:.4rem;transition:color .2s}
+.tl-item:hover .tl-title{color:var(--pink)}
+.tl-desc{font-size:.9rem;color:var(--gray);line-height:1.65}
+.tl-tag{
+  display:inline-block;margin-top:.6rem;font-size:.72rem;font-weight:700;
+  padding:.25rem .75rem;border-radius:20px;
+  background:var(--pink-pale);color:var(--pink);letter-spacing:.05em;
+  transition:transform .2s;
+}
+.tl-item:hover .tl-tag{transform:scale(1.05)}
+.tl-item:nth-child(2n) .tl-tag{background:var(--yellow-light);color:#a07000}
+.tl-item:nth-child(3n) .tl-tag{background:var(--mint-light);color:#067a5a}
+
+/* ═══════════════════════════
+   CLOSING
+═══════════════════════════ */
+#closing{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6rem 2rem;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#fff8f0 0%,#fff0f5 50%,#f5f0ff 100%);
+}
+
+.confetti-canvas{position:absolute;inset:0;pointer-events:none}
+
+.love-letter{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.3rem);
+  line-height:1.9;max-width:600px;color:var(--charcoal);
+  position:relative;z-index:1;
+}
+.love-letter strong{font-style:normal;color:var(--pink);font-weight:900}
+
+.closing-sig{
+  font-family:var(--hand);font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:700;color:var(--pink);margin-top:2.5rem;
+  position:relative;z-index:1;
+  animation:wiggle 3s ease-in-out infinite;
+}
+@keyframes wiggle{0%,100%{transform:rotate(-1deg)} 50%{transform:rotate(1deg)}}
+
+.hearts-rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.falling-heart{
+  position:absolute;top:-60px;font-size:var(--s,1.2rem);
+  animation:fall var(--d,6s) linear infinite;animation-delay:var(--dl,0s);
+  opacity:.7;
+}
+@keyframes fall{
+  from{transform:translateY(-60px) rotate(0deg)}
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* ─── Edit hint ─── */
+.edit-badge{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;
+  background:#fff;border-radius:14px;padding:.7rem 1.1rem;
+  box-shadow:0 8px 30px rgba(255,107,138,.2);border:1.5px solid var(--pink-light);
+  font-size:.72rem;color:var(--gray);font-family:var(--sans);max-width:220px;line-height:1.6;
+}
+.edit-badge strong{color:var(--pink)}
+
+[contenteditable=true]{outline:none;border-bottom:2px dashed rgba(255,107,138,.35);cursor:text;border-radius:2px}
+[contenteditable=true]:focus{background:rgba(255,107,138,.06);border-bottom-color:var(--pink)}
+
+/* ─── MUSIC PLAYER ─── */
+#music-player{
+  position:fixed;bottom:1.8rem;left:1.8rem;z-index:600;
+  display:flex;align-items:center;gap:.75rem;
+  background:rgba(255,255,255,0.72);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1.5px solid rgba(255,107,138,.25);
+  border-radius:999px;
+  padding:.55rem 1.1rem .55rem .6rem;
+  box-shadow:0 8px 32px rgba(255,107,138,.15),0 2px 8px rgba(0,0,0,.06);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;
+  cursor:pointer;
+}
+#music-player:hover{transform:scale(1.06)}
+#music-player.hidden{opacity:0;pointer-events:none}
+
+#mp-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--peach));
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:transform .2s;
+  box-shadow:0 4px 12px rgba(255,107,138,.35);
+}
+#mp-btn:hover{transform:scale(1.1)}
+#mp-btn svg{width:14px;height:14px;fill:white;display:block}
+
+#mp-info{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+#mp-title{
+  font-family:var(--sans);font-size:.78rem;font-weight:800;
+  color:var(--charcoal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-width:160px;
+}
+#mp-status{font-family:var(--hand);font-size:.8rem;color:var(--pink);line-height:1}
+
+/* vinyl spin disc */
+#mp-disc{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:conic-gradient(#ff6b8a,#ffd166,#06d6a0,#c77dff,#ff6b8a);
+  display:flex;align-items:center;justify-content:center;
+  animation:spin 4s linear infinite;animation-play-state:paused;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+#mp-disc.playing{animation-play-state:running}
+#mp-disc::after{
+  content:'';width:12px;height:12px;border-radius:50%;
+  background:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08);
+}
+@keyframes spin{from{transform:rotate(0)} to{transform:rotate(360deg)}}
+
+/* soundwave bars */
+#mp-wave{display:flex;align-items:center;gap:2px;height:18px}
+#mp-wave span{
+  display:block;width:3px;border-radius:3px;
+  background:var(--pink);opacity:.7;
+  animation:wave var(--wt,.6s) ease-in-out infinite alternate;
+  animation-play-state:paused;
+}
+#mp-wave.playing span{animation-play-state:running}
+#mp-wave span:nth-child(1){--wt:.5s;height:6px}
+#mp-wave span:nth-child(2){--wt:.7s;height:14px}
+#mp-wave span:nth-child(3){--wt:.4s;height:10px}
+#mp-wave span:nth-child(4){--wt:.8s;height:16px}
+#mp-wave span:nth-child(5){--wt:.55s;height:8px}
+@keyframes wave{from{transform:scaleY(.3)} to{transform:scaleY(1)}}
+
+/* upload overlay shown before song is loaded */
+#mp-upload-hint{
+  font-family:var(--hand);font-size:.85rem;color:var(--pink);
+  white-space:nowrap;
+}
+
+/* first-interaction overlay */
+#start-overlay{
+  position:fixed;inset:0;z-index:700;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,248,240,.92);backdrop-filter:blur(8px);
+  gap:1.5rem;text-align:center;
+  transition:opacity .6s ease;
+}
+#start-overlay.gone{opacity:0;pointer-events:none}
+#start-btn{
+  font-family:var(--hand);font-size:2rem;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--pink),var(--peach));
+  border:none;border-radius:999px;padding:1rem 2.5rem;
+  cursor:pointer;box-shadow:0 8px 30px rgba(255,107,138,.35);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  animation:pulse-btn 2s ease-in-out infinite;
+}
+#start-btn:hover{transform:scale(1.08);box-shadow:0 16px 40px rgba(255,107,138,.45)}
+@keyframes pulse-btn{0%,100%{box-shadow:0 8px 30px rgba(255,107,138,.35)} 50%{box-shadow:0 8px 50px rgba(255,107,138,.6)}}
+#start-overlay p{font-family:var(--serif);font-style:italic;color:var(--gray);font-size:1.1rem}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="prog"></div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="hero-blob blob3"></div>
+
+  <p class="hero-eyebrow reveal">✨ your 18-month wrapped ✨</p>
+  <h1 class="hero-title reveal delay-1">18<br/><em>Months</em><br/>of us.</h1>
+  <p class="hero-sub reveal delay-2" contenteditable="false">a love story, documented 💌</p>
+  <p class="hero-date reveal delay-3" contenteditable="false">December 2024 — June 2026</p>
+  <div class="scroll-arrow reveal delay-4">scroll</div>
+
+  <!-- decorative floaties -->
+  <span class="floaty" style="left:5%;top:15%;font-size:2.5rem;--ft:6s;--fd:0s">🌸</span>
+  <span class="floaty" style="right:8%;top:20%;font-size:2rem;--ft:5s;--fd:1s;--fr:15deg">⭐</span>
+  <span class="floaty" style="left:12%;bottom:20%;font-size:1.8rem;--ft:7s;--fd:0.5s;--fr:-10deg">💛</span>
+  <span class="floaty" style="right:12%;bottom:25%;font-size:2.2rem;--ft:4.5s;--fd:2s">🌙</span>
+  <span class="floaty" style="left:45%;top:10%;font-size:1.5rem;--ft:8s;--fd:0.2s">✨</span>
+  <span class="floaty" style="right:25%;top:12%;font-size:2rem;--ft:5.5s;--fd:1.5s;--fr:5deg">🌷</span>
+</section>
+
+<!-- ══════════ STATS ══════════ -->
+<section id="stats" class="section">
+  <p class="chapter-tag reveal">chapter 01 — the numbers don't lie</p>
+  <h2 class="section-title reveal delay-1">We counted<br/><em>everything.</em></h2>
+
+  <div class="stats-grid">
+    <div class="stat-card reveal delay-1"><span class="stat-emoji">📞</span><span class="stat-number" contenteditable="false">+550</span><p class="stat-label" contenteditable="false">calls together</p></div>
+    <div class="stat-card reveal delay-2"><span class="stat-emoji">⏱️</span><span class="stat-number" contenteditable="false">+1,200h</span><p class="stat-label" contenteditable="false">on FaceTime</p></div>
+    <div class="stat-card reveal delay-3"><span class="stat-emoji">💬</span><span class="stat-number" contenteditable="false">∞(too much to count)</span><p class="stat-label" contenteditable="false">messages sent</p></div>
+    <div class="stat-card reveal delay-4"><span class="stat-emoji">✈️</span><span class="stat-number" contenteditable="false">+365</span><p class="stat-label" contenteditable="false">times we met up</p></div>
+    <div class="stat-card reveal delay-1"><span class="stat-emoji">🌙</span><span class="stat-number" contenteditable="false">544</span><p class="stat-label" contenteditable="false">nights apart</p></div>
+    <div class="stat-card reveal delay-2"><span class="stat-emoji">🗓️</span><span class="stat-number" contenteditable="false">26,872 days</span><p class="stat-label" contenteditable="false">minimum days remaining together</p></div>
+  </div>
+</section>
+
+<!-- ══════════ LOVE BREAK 1 — pink / kisses ══════════ -->
+<div class="love-break lb-pink">
+  <div class="love-break-bg">
+    <span class="lb-icon" style="left:5%;top:10%;--s:4rem;--op:.12;--d:7s;--dl:0s;--r0:-10deg;--r1:10deg">💋</span>
+    <span class="lb-icon" style="right:8%;top:15%;--s:3rem;--op:.15;--d:5s;--dl:1s;--r0:5deg;--r1:20deg">💋</span>
+    <span class="lb-icon" style="left:20%;bottom:15%;--s:5rem;--op:.1;--d:9s;--dl:.5s;--r0:0deg;--r1:-15deg">💋</span>
+    <span class="lb-icon" style="right:20%;bottom:10%;--s:3.5rem;--op:.13;--d:6s;--dl:2s;--r0:8deg;--r1:-5deg">💋</span>
+    <span class="lb-icon" style="left:50%;top:5%;--s:2.5rem;--op:.1;--d:8s;--dl:.3s;--r0:-5deg;--r1:12deg">💋</span>
+    <span class="lb-icon" style="right:40%;bottom:5%;--s:4.5rem;--op:.08;--d:10s;--dl:1.5s;--r0:3deg;--r1:18deg">💋</span>
+    <span class="lb-icon" style="left:35%;top:20%;--s:2rem;--op:.18;--d:5.5s;--dl:.8s;--r0:-8deg;--r1:5deg">💕</span>
+    <span class="lb-icon" style="right:30%;top:25%;--s:3rem;--op:.12;--d:7s;--dl:2.5s;--r0:10deg;--r1:-3deg">🌸</span>
+    <span class="lb-icon" style="left:8%;top:50%;--s:3.5rem;--op:.1;--d:6.5s;--dl:0.4s;--r0:-15deg;--r1:5deg">🌸</span>
+    <span class="lb-icon" style="right:5%;top:60%;--s:2.5rem;--op:.13;--d:8.5s;--dl:1.2s;--r0:5deg;--r1:-10deg">💕</span>
+  </div>
+  <p class="love-message reveal" style="color:var(--pink)" contenteditable="false">i love you, My Princess 💋</p>
+  <p class="love-note reveal delay-2" contenteditable="false">"I am a princess cause you make me one" - This was genuinely one of the most heartwarming things you ever told me. I love you so much my princess. I will never stop making you feel special. You are all that matters to me.</p>
+</div>
+
+<!-- ══════════ ANECDOTE 1 ══════════ -->
+<section class="section" style="background:linear-gradient(150deg,#fff8f0,#fff3e8);text-align:center">
+  <p class="chapter-tag reveal">chapter 02 — the first thing</p>
+  <p class="reveal delay-1" style="font-family:var(--serif);font-size:clamp(1.4rem,4vw,2.6rem);font-style:italic;max-width:640px;line-height:1.4;color:var(--charcoal)" contenteditable="false">
+  Remember the first time I told you <span style="color:var(--pink);font-style:normal;font-weight:700">"I love you"</span>; It was indirect and I was not even talking to you, yet it made us both feel so much... But now I say it LOUD and PROUDLY: I LOVE YOU.
+  </p>
+</section>
+
+<!-- ══════════ PHOTOS ══════════ -->
+<!-- ══════════ PHOTOS ══════════ -->
+<section id="memories" class="section" style="min-height:auto;padding:5rem 2rem">
+  <p class="chapter-tag reveal">chapter 03 — the evidence</p>
+  <h2 class="section-title reveal delay-1">Us, documented.<br/><em>finally.</em></h2>
+
+  <div class="photo-scatter reveal delay-2">
+
+    <div class="photo-frame pf1 has-img">
+      <div class="photo-inner">
+        <div class="photo-img-wrap">
+          <img src="photo1.jpg" alt="" style="display: block;"/>
+        </div>
+        <p class="photo-caption">My Favourite Photo Angle📸</p>
+      </div>
+    </div>
+
+    <div class="photo-frame pf2 has-img">
+      <div class="photo-inner">
+        <div class="photo-img-wrap">
+          <img src="photo2.jpg" alt="" style="display: block;"/>
+        </div>
+        <p class="photo-caption">So cuteeee🥺</p>
+      </div>
+    </div>
+
+    <div class="photo-frame pf3 has-img">
+      <div class="photo-inner" style="height:100%">
+        <div class="photo-img-wrap" style="flex:1">
+          <img src="photo3.jpg" alt="" style="display: block;"/>
+        </div>
+        <p class="photo-caption">My Favourite Hands😍</p>
+      </div>
+    </div>
+
+    <div class="photo-frame pf4 has-img">
+      <div class="photo-inner">
+        <div class="photo-img-wrap">
+          <img src="photo4.jpg" alt="" style="display: block;"/>
+        </div>
+        <p class="photo-caption">Matchy Matchy ☀️</p>
+      </div>
+    </div>
+
+    <div class="photo-frame pf5 has-img">
+      <div class="photo-inner">
+        <div class="photo-img-wrap">
+          <img src="photo5.jpg" alt="" style="display: block;"/>
+        </div>
+        <p class="photo-caption">My Favourite Adult - Happy Bday🥳</p>
+      </div>
+    </div>
+
+    <div class="photo-frame pf6 has-img">
+      <div class="photo-inner">
+        <div class="photo-img-wrap">
+          <img src="photo6.jpg" alt="" style="display: block;"/>
+        </div>
+        <p class="photo-caption">Best Flowers💐</p>
+      </div>
+    </div>
+
+    <div class="photo-frame pf7 has-img">
+      <div class="photo-inner">
+        <div class="photo-img-wrap">
+          <img src="photo7.jpg" alt="" style="display: block;"/>
+        </div>
+        <p class="photo-caption">Happy happy happy😁</p>
+      </div>
+    </div>
+
+    <div class="photo-frame pf8 has-img">
+      <div class="photo-inner">
+        <div class="photo-img-wrap">
+          <img src="photo8.jpg" alt="" style="display: block;"/>
+        </div>
+        <p class="photo-caption">The Beginnings⭐</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ LOVE BREAK 2 — yellow / stars ══════════ -->
+<div class="love-break lb-yellow">
+  <div class="love-break-bg">
+    <span class="lb-icon" style="left:5%;top:10%;--s:4rem;--op:.15;--d:6s;--dl:0s;--r0:-10deg;--r1:10deg">⭐</span>
+    <span class="lb-icon" style="right:8%;top:15%;--s:3rem;--op:.18;--d:5s;--dl:1s;--r0:5deg;--r1:20deg">🌟</span>
+    <span class="lb-icon" style="left:20%;bottom:15%;--s:5rem;--op:.1;--d:9s;--dl:.5s;--r0:0deg;--r1:-15deg">✨</span>
+    <span class="lb-icon" style="right:20%;bottom:10%;--s:3.5rem;--op:.12;--d:6s;--dl:2s;--r0:8deg;--r1:-5deg">⭐</span>
+    <span class="lb-icon" style="left:50%;top:5%;--s:2.5rem;--op:.13;--d:8s;--dl:.3s;--r0:-5deg;--r1:12deg">🌟</span>
+    <span class="lb-icon" style="right:40%;bottom:5%;--s:4.5rem;--op:.08;--d:10s;--dl:1.5s;--r0:3deg;--r1:18deg">☀️</span>
+    <span class="lb-icon" style="left:35%;top:20%;--s:2rem;--op:.2;--d:5.5s;--dl:.8s;--r0:-8deg;--r1:5deg">💛</span>
+    <span class="lb-icon" style="right:30%;top:25%;--s:3rem;--op:.12;--d:7s;--dl:2.5s;--r0:10deg;--r1:-3deg">🍋</span>
+    <span class="lb-icon" style="left:8%;top:50%;--s:3.5rem;--op:.1;--d:6.5s;--dl:0.4s;--r0:-15deg;--r1:5deg">🌻</span>
+    <span class="lb-icon" style="right:5%;top:60%;--s:2.5rem;--op:.13;--d:8.5s;--dl:1.2s;--r0:5deg;--r1:-10deg">⭐</span>
+  </div>
+  <p class="love-message reveal" style="color:#c8960a" contenteditable="false">you're my sunshine, mon Bébé D'Amour ☀️</p>
+  <p class="love-note reveal delay-2" contenteditable="false">I remember trying so hard to find a good nickname for you. When I finally found one, Mon Bébé D'Amour, it was this one and I promised to never call you by your name again. 😘</p>
+</div>
+
+<!-- ══════════ SONGS ══════════ -->
+<section id="songs" class="section">
+  <p class="chapter-tag reveal">chapter 04 — the soundtrack</p>
+  <h2 class="section-title reveal delay-1">Songs that are<br/><em>ours now.</em></h2>
+
+  <div class="tracklist reveal delay-2">
+    <div class="track"><span class="track-num">1</span><div class="track-art">🎵</div><div class="track-info"><span class="track-name" contenteditable="false">All of Me - John Legend</span><span class="track-why" contenteditable="false">The start of everything, am I right?</span></div><span class="track-heart">💗</span></div>
+    <div class="track-divider"></div>
+    <div class="track"><span class="track-num">2</span><div class="track-art">🎶</div><div class="track-info"><span class="track-name" contenteditable="false">Perfect - Ed Sheeran</span><span class="track-why" contenteditable="false">You are PERFECTLY mine. And even if for Ed She Ran away, for you I am always here</span></div><span class="track-heart">💗</span></div>
+    <div class="track-divider"></div>
+    <div class="track"><span class="track-num">3</span><div class="track-art">🎼</div><div class="track-info"><span class="track-name" contenteditable="false">Bubu & Dudu - Bam Bam Guli Guli Bam Bam</span><span class="track-why" contenteditable="false">Bubu and Dudu are sooo muchh US</span></div><span class="track-heart">💗</span></div>
+    <div class="track-divider"></div>
+    <div class="track"><span class="track-num">4</span><div class="track-art">🎸</div><div class="track-info"><span class="track-name" contenteditable="false">Die with A Smile - Bruno Mar & Lady Gaga</span><span class="track-why" contenteditable="false">This song always makes me think of you, I adore you</span></div><span class="track-heart">💗</span></div>
+    <div class="track-divider"></div>
+    <div class="track"><span class="track-num">5</span><div class="track-art">🎹</div><div class="track-info"><span class="track-name" contenteditable="false">APT. - Bruno Mars & Rosé</span><span class="track-why" contenteditable="false">The start of our adventure together</span></div><span class="track-heart">💗</span></div>
+  </div>
+</section>
+
+<!-- ══════════ LOVE BREAK 3 — mint / nature ══════════ -->
+<div class="love-break lb-mint">
+  <div class="love-break-bg">
+    <span class="lb-icon" style="left:5%;top:10%;--s:4rem;--op:.15;--d:6s;--dl:0s;--r0:-10deg;--r1:10deg">🌿</span>
+    <span class="lb-icon" style="right:8%;top:15%;--s:3rem;--op:.18;--d:5s;--dl:1s;--r0:5deg;--r1:20deg">🍃</span>
+    <span class="lb-icon" style="left:20%;bottom:15%;--s:5rem;--op:.1;--d:9s;--dl:.5s;--r0:0deg;--r1:-15deg">🌱</span>
+    <span class="lb-icon" style="right:20%;bottom:10%;--s:3.5rem;--op:.12;--d:6s;--dl:2s;--r0:8deg;--r1:-5deg">🌾</span>
+    <span class="lb-icon" style="left:50%;top:5%;--s:2.5rem;--op:.13;--d:8s;--dl:.3s;--r0:-5deg;--r1:12deg">🌻</span>
+    <span class="lb-icon" style="right:40%;bottom:5%;--s:4.5rem;--op:.08;--d:10s;--dl:1.5s;--r0:3deg;--r1:18deg">🌺</span>
+    <span class="lb-icon" style="left:35%;top:20%;--s:2rem;--op:.2;--d:5.5s;--dl:.8s;--r0:-8deg;--r1:5deg">🍀</span>
+    <span class="lb-icon" style="right:30%;top:25%;--s:3rem;--op:.12;--d:7s;--dl:2.5s;--r0:10deg;--r1:-3deg">🌷</span>
+    <span class="lb-icon" style="left:8%;top:50%;--s:3.5rem;--op:.1;--d:6.5s;--dl:0.4s;--r0:-15deg;--r1:5deg">🌸</span>
+    <span class="lb-icon" style="right:5%;top:60%;--s:2.5rem;--op:.13;--d:8.5s;--dl:1.2s;--r0:5deg;--r1:-10deg">🍃</span>
+  </div>
+  <p class="love-message reveal" style="color:#067a5a" contenteditable="false">growing with you, mon chat minou😽</p>
+  <p class="love-note reveal delay-2" contenteditable="false">I am still debating whether or not it is a good idea to call you that. Your mom gave you this name that I love... Let me know my baby</p>
+</div>
+
+<!-- ══════════ TIMELINE ══════════ -->
+<section id="dates" class="section">
+  <p class="chapter-tag reveal">chapter 05 — the dates</p>
+  <h2 class="section-title reveal delay-1">The ones we'll<br/><em>never forget.</em></h2>
+
+  <div class="timeline reveal delay-2">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <p class="tl-date" contenteditable="false">07 December 2024</p>
+      <h3 class="tl-title" contenteditable="false">The Beginning</h3>
+      <p class="tl-desc" contenteditable="false">We finally ended that horny ahh situationship phase, that honestly we both loved. But this was the best decision I have ever taken. That day I did not only make you my GF but also my future wife.</p>
+      <span class="tl-tag" contenteditable="false">first date 12 days later 🌸</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <p class="tl-date" contenteditable="false">January 2025</p>
+      <h3 class="tl-title" contenteditable="false">The Beginnings</h3>
+      <p class="tl-desc" contenteditable="false">Nervous but excited, that's how we both were during that first month. So uncertain of the future but so happy to have each other.</p>
+      <span class="tl-tag" contenteditable="false">favourite memory - hugs and kisses 💛</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <p class="tl-date" contenteditable="false">June 2025</p>
+      <h3 class="tl-title" contenteditable="false">Settling In</h3>
+      <p class="tl-desc" contenteditable="false">Despite all the troubles we had already been through back then, we sticked together and we still do. I will never regret dating you.</p>
+      <span class="tl-tag" contenteditable="false">milestone 🌿</span>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <p class="tl-date" contenteditable="false">June 2025 — Today</p>
+      <h3 class="tl-title" contenteditable="false">18 Months 🎉</h3>
+      <p class="tl-desc" contenteditable="false">And here we are. 18 months of choosing each other, every single day, across every mile between us.</p>
+      <span class="tl-tag" contenteditable="false">today ♥</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LOVE BREAK 4 — lilac / dreamy ══════════ -->
+<div class="love-break lb-lilac">
+  <div class="love-break-bg">
+    <span class="lb-icon" style="left:5%;top:10%;--s:4rem;--op:.15;--d:6s;--dl:0s;--r0:-10deg;--r1:10deg">🌙</span>
+    <span class="lb-icon" style="right:8%;top:15%;--s:3rem;--op:.18;--d:5s;--dl:1s;--r0:5deg;--r1:20deg">💜</span>
+    <span class="lb-icon" style="left:20%;bottom:15%;--s:5rem;--op:.1;--d:9s;--dl:.5s;--r0:0deg;--r1:-15deg">🌙</span>
+    <span class="lb-icon" style="right:20%;bottom:10%;--s:3.5rem;--op:.12;--d:6s;--dl:2s;--r0:8deg;--r1:-5deg">⭐</span>
+    <span class="lb-icon" style="left:50%;top:5%;--s:2.5rem;--op:.13;--d:8s;--dl:.3s;--r0:-5deg;--r1:12deg">✨</span>
+    <span class="lb-icon" style="right:40%;bottom:5%;--s:4.5rem;--op:.08;--d:10s;--dl:1.5s;--r0:3deg;--r1:18deg">🌟</span>
+    <span class="lb-icon" style="left:35%;top:20%;--s:2rem;--op:.2;--d:5.5s;--dl:.8s;--r0:-8deg;--r1:5deg">💜</span>
+    <span class="lb-icon" style="right:30%;top:25%;--s:3rem;--op:.12;--d:7s;--dl:2.5s;--r0:10deg;--r1:-3deg">🌙</span>
+    <span class="lb-icon" style="left:8%;top:50%;--s:3.5rem;--op:.1;--d:6.5s;--dl:0.4s;--r0:-15deg;--r1:5deg">💫</span>
+    <span class="lb-icon" style="right:5%;top:60%;--s:2.5rem;--op:.13;--d:8.5s;--dl:1.2s;--r0:5deg;--r1:-10deg">✨</span>
+  </div>
+  <p class="love-message reveal" style="color:var(--lilac)" contenteditable="false">goodnight, My Angel 🌙</p>
+  <p class="love-note reveal delay-2" contenteditable="false">The thing about late-night calls is you never really want to hang up. Right now we are texting each other goodnight, but I am longing for that day when we'll finally kiss each other goodnight</p>
+</div>
+
+<!-- ══════════ ANECDOTE 2 — playful ══════════ -->
+<section class="section" style="background:linear-gradient(150deg,#fffbea,#fff3cc);text-align:center">
+  <p class="chapter-tag reveal" style="color:#c8960a">chapter 06 — the funny one</p>
+  <p class="reveal delay-1" style="font-family:var(--serif);font-size:clamp(1.4rem,4vw,2.6rem);font-style:italic;max-width:640px;line-height:1.4;color:var(--charcoal)" contenteditable="false">
+    Remember when you fell asleep on
+    <span style="color:#c8960a;font-style:normal;font-weight:700">The Bench.</span>
+    This bench has seen the best and worst of us; I can't wait for you to be this close to me again.
+  </p>
+</section>
+
+<!-- ══════════ LOVE BREAK 5 — sky / forever ══════════ -->
+<div class="love-break lb-sky">
+  <div class="love-break-bg">
+    <span class="lb-icon" style="left:5%;top:10%;--s:4rem;--op:.15;--d:6s;--dl:0s;--r0:-10deg;--r1:10deg">☁️</span>
+    <span class="lb-icon" style="right:8%;top:15%;--s:3rem;--op:.18;--d:5s;--dl:1s;--r0:5deg;--r1:20deg">🌈</span>
+    <span class="lb-icon" style="left:20%;bottom:15%;--s:5rem;--op:.1;--d:9s;--dl:.5s;--r0:0deg;--r1:-15deg">☁️</span>
+    <span class="lb-icon" style="right:20%;bottom:10%;--s:3.5rem;--op:.12;--d:6s;--dl:2s;--r0:8deg;--r1:-5deg">✈️</span>
+    <span class="lb-icon" style="left:50%;top:5%;--s:2.5rem;--op:.13;--d:8s;--dl:.3s;--r0:-5deg;--r1:12deg">🌤️</span>
+    <span class="lb-icon" style="right:40%;bottom:5%;--s:4.5rem;--op:.08;--d:10s;--dl:1.5s;--r0:3deg;--r1:18deg">🌈</span>
+    <span class="lb-icon" style="left:35%;top:20%;--s:2rem;--op:.2;--d:5.5s;--dl:.8s;--r0:-8deg;--r1:5deg">🩵</span>
+    <span class="lb-icon" style="right:30%;top:25%;--s:3rem;--op:.12;--d:7s;--dl:2.5s;--r0:10deg;--r1:-3deg">☁️</span>
+    <span class="lb-icon" style="left:8%;top:50%;--s:3.5rem;--op:.1;--d:6.5s;--dl:0.4s;--r0:-15deg;--r1:5deg">✈️</span>
+    <span class="lb-icon" style="right:5%;top:60%;--s:2.5rem;--op:.13;--d:8.5s;--dl:1.2s;--r0:5deg;--r1:-10deg">🌈</span>
+  </div>
+  <p class="love-message reveal" style="color:var(--sky)" contenteditable="false">no more distance soon, Ma Petite Feé ✈️</p>
+  <p class="love-note reveal delay-2" contenteditable="false">In 71 days I am going to be in Mauritius. And remember, every day we spend apart from each other equals 1 day of getting closer to being fully together!</p>
+</div>
+
+<!-- ══════════ CLOSING ══════════ -->
+<section id="closing">
+  <div class="hearts-rain" id="hearts"></div>
+
+  <p class="chapter-tag reveal" style="color:var(--peach)">fin — thank you for 18 months</p>
+
+  <div class="love-letter reveal delay-1" contenteditable="false">
+    <p>I made this because I can't be there today the way I want to be.<br/><br/>
+    But I hope this is proof that even from here, I think about <strong>every single thing</strong> about us - every call, every laugh, every "okay goodnight for real this time."</p>
+    <br/>
+    <p>Here's to 18 months. Here's to <strong>however many more</strong> it takes until I don't have to say goodbye at the end of every call.</p>
+    <br/>
+    <p>You are the easiest thing I've ever chosen.</p>
+  </div>
+
+  <p class="closing-sig reveal delay-2" contenteditable="false">
+    With all of it, forever — Alex/Dudu 💗
+  </p>
+
+  <span class="floaty" style="left:10%;top:20%;font-size:3rem;--ft:6s;--fd:0s">🌸</span>
+  <span class="floaty" style="right:10%;top:30%;font-size:2.5rem;--ft:5s;--fd:1s">💛</span>
+  <span class="floaty" style="left:20%;bottom:20%;font-size:2rem;--ft:7s;--fd:.5s">✨</span>
+  <span class="floaty" style="right:20%;bottom:15%;font-size:3.5rem;--ft:4.5s;--fd:2s">🌷</span>
+</section>
+
+<!-- ══════════ START OVERLAY ══════════ -->
+<div id="start-overlay">
+  <p>something special is waiting for you 🌸</p>
+  <button id="start-btn" onclick="startExperience()">open 💌</button>
+</div>
+
+<!-- ══════════ MUSIC PLAYER ══════════ -->
+<div id="music-player" class="hidden" onclick="toggleMusic()">
+  <div id="mp-disc"></div>
+  <div id="mp-info">
+    <span id="mp-title">your song 🎵</span>
+    <span id="mp-status">♪ playing</span>
+  </div>
+  <div id="mp-wave">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<audio id="bg-audio" loop preload="auto">
+  <source id="audio-src" src="John Legend - All of Me (Official Video).mp3" type="audio/mpeg"/>
+</audio>
+
+<input type="file" id="audio-file-input" accept="audio/*" style="display:none"/>
+
+<script>
+const audio = document.getElementById('bg-audio');
+const disc = document.getElementById('mp-disc');
+const wave = document.getElementById('mp-wave');
+const player = document.getElementById('music-player');
+const status = document.getElementById('mp-status');
+const mpTitle = document.getElementById('mp-title');
+const overlay = document.getElementById('start-overlay');
+let started = false;
+
+// ── Try to extract song name from src
+function getSongName(src) {
+  try {
+    const parts = decodeURIComponent(
+      src.split('/').pop()
+    )
+      .replace(/\.[^.]+$/, '')
+      .replace(/[-_]/g, ' ');
+
+    return parts.length > 1 ? parts : 'your song 🎵';
+  } catch (e) {
+    return 'your song 🎵';
+  }
+}
+
+function startExperience() {
+  overlay.classList.add('gone');
+  setTimeout(() => overlay.remove(), 700);
+  player.classList.remove('hidden');
+  playMusic();
+  started = true;
+}
+
+function playMusic() {
+  audio.volume = 0;
+  const playPromise = audio.play();
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      // Fade in over 3s
+      let v = 0;
+      const fade = setInterval(() => {
+        v = Math.min(v + 0.02, 0.55);
+        audio.volume = v;
+        if (v >= 0.55) clearInterval(fade);
+      }, 60);
+      disc.classList.add('playing');
+      wave.classList.add('playing');
+      status.textContent = '♪ playing';
+    }).catch(() => {
+      status.textContent = '▶ tap to play';
+    });
+  }
+}
+
+function toggleMusic() {
+  if (audio.paused) {
+    audio.play();
+    audio.volume = 0.55;
+    disc.classList.add('playing');
+    wave.classList.add('playing');
+    status.textContent = '♪ playing';
+  } else {
+    audio.pause();
+    disc.classList.remove('playing');
+    wave.classList.remove('playing');
+    status.textContent = '❚❚ paused';
+  }
+}
+
+// ── Load MP3 by dropping it onto the page or using file input
+const audioInput = document.getElementById('audio-file-input');
+audioInput.addEventListener('change', () => {
+  const file = audioInput.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  audio.src = url;
+  mpTitle.textContent = file.name.replace(/\.[^.]+$/, '');
+  if (started) { audio.load(); playMusic(); }
+});
+
+// Drag-drop audio anywhere on the page
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  const file = [...e.dataTransfer.files].find(f => f.type.startsWith('audio/'));
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  audio.src = url;
+  mpTitle.textContent = file.name.replace(/\.[^.]+$/, '');
+  if (!started) startExperience();
+  else { audio.load(); playMusic(); }
+});
+
+// Update title from filename if src is set
+window.addEventListener('load', () => {
+  const src = document.getElementById('audio-src')?.src;
+  if (src && !src.endsWith('your-song.mp3')) mpTitle.textContent = getSongName(src);
+});
+
+// ── Custom cursor
+const cur = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a,button,[contenteditable],input,.photo-frame,.stat-card,.track').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+// ── Progress bar
+const prog = document.getElementById('prog');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  prog.style.width = Math.min(pct, 100) + '%';
+}, {passive:true});
+
+// ── Scroll reveal
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+revealEls.forEach(el => io.observe(el));
+
+// ── Photo upload
+document.querySelectorAll('.photo-frame').forEach(frame => {
+  const inp = frame.querySelector('.file-input, .hidden-input');
+  const img = frame.querySelector('img');
+  const wrap = frame.querySelector('.photo-img-wrap');
+  wrap.addEventListener('click', () => inp.click());
+  inp.addEventListener('change', () => {
+    const file = inp.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => { img.src = ev.target.result; frame.classList.add('has-img'); };
+    reader.readAsDataURL(file);
+  });
+});
+
+// ── Falling hearts in closing
+const hc = document.getElementById('hearts');
+const heartEmojis = ['💗','💕','🌸','✨','💛','💜','🩵','🌷','⭐'];
+for(let i=0;i<18;i++){
+  const h = document.createElement('span');
+  h.className = 'falling-heart';
+  h.textContent = heartEmojis[i % heartEmojis.length];
+  h.style.cssText = `left:${Math.random()*100}%;--s:${0.8+Math.random()*1.4}rem;--d:${5+Math.random()*8}s;--dl:${Math.random()*8}s`;
+  hc.appendChild(h);
+}
+
+// ── Parallax on love-break icons (subtle)
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  document.querySelectorAll('.lb-icon').forEach((icon, i) => {
+    const speed = 0.03 + (i % 5) * 0.015;
+    icon.style.transform += ` translateY(${sy * speed * (i % 2 === 0 ? 1 : -1)}px)`;
+  });
+}, {passive:true});
+</script>
+</body>
+</html>
